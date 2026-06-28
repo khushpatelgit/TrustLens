@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustLens | Digital Trust Assessment Platform</title>
+    <!-- Custom styling stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Orbitron for headings, Poppins for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Canvas Background for Network Nodes -->
+    <canvas id="networkCanvas"></canvas>
+
+    <!-- Glassmorphic Navigation Bar -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved logo-icon"></i>
+            <h2>Trust<span>Lens</span></h2>
+        </div>
+        <nav>
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#scanner-anchor" class="nav-link">Scanner</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="https://github.com" target="_blank" class="nav-link github-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="settings-trigger-btn" id="openSettingsBtn" title="API Credentials Configuration">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <button class="menu-toggle" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#scanner-anchor" class="mobile-link">Scanner</a>
+        <a href="#features" class="mobile-link">Features</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="https://github.com" target="_blank" class="mobile-link"><i class="fa-brands fa-github"></i> GitHub</a>
+    </div>
+
+    <!-- API Credentials Sliding Panel -->
+    <div class="settings-drawer" id="settingsDrawer">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-key"></i> API Configuration</h3>
+            <button class="close-drawer-btn" id="closeSettingsBtn">&times;</button>
+        </div>
+        <div class="drawer-body">
+            <p class="settings-desc">Provide your cybersecurity API credentials to unlock enhanced threat intelligence databases.</p>
+            
+            <div class="input-group">
+                <label for="backendApiUrl"><i class="fa-solid fa-server"></i> Deployed Backend API URL (Optional)</label>
+                <input type="text" id="backendApiUrl" placeholder="e.g. https://trustlens-backend.onrender.com" autocomplete="off">
+            </div>
+            
+            <div class="input-group">
+                <label for="vtApiKey"><i class="fa-solid fa-bug"></i> VirusTotal API Key (v3)</label>
+                <input type="password" id="vtApiKey" placeholder="Enter VirusTotal API Key">
+            </div>
+            
+            <div class="input-group">
+                <label for="gsbApiKey"><i class="fa-solid fa-circle-nodes"></i> Google Safe Browsing API Key</label>
+                <input type="password" id="gsbApiKey" placeholder="Enter Safe Browsing API Key">
+            </div>
+            
+            <button class="save-settings-btn" id="saveSettingsBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Save Configurations
+            </button>
+            <div class="save-status" id="settingsSaveStatus">Configurations saved locally.</div>
+        </div>
+    </div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge"><i class="fa-solid fa-circle-check"></i> IBM CYBERSECURITY INTERNSHIP PROJECT</div>
+                    <h1>Digital Trust<br>Assessment Platform</h1>
+                    <p class="hero-subtitle">
+                        Analyze websites using real-time cybersecurity metrics including SSL verification, WHOIS registries, active port scanning, and AI-powered threat model scoring.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#scanner-anchor" class="cta-btn primary-cta"><i class="fa-solid fa-radar"></i> Start Scanner</a>
+                        <a href="#features" class="cta-btn secondary-cta">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <div class="cyber-globe">
+                        <div class="circle circle-outer"></div>
+                        <div class="circle circle-middle"></div>
+                        <div class="circle circle-inner"></div>
+                        <div class="scanner-line"></div>
+                        <i class="fa-solid fa-shield-halved core-shield"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scanner Section Anchor -->
+        <div id="scanner-anchor"></div>
+
+        <!-- Scanning Dashboard Area -->
+        <section class="scanner-section">
+            <div class="section-title">
+                <h2>TrustLens Security Scanner</h2>
+                <p>Submit any website URL to run deep analytical security audits</p>
+            </div>
+
+            <!-- Input Box -->
+            <div class="scanner-card glass-panel">
+                <div class="scanner-input-container">
+                    <i class="fa-solid fa-globe input-icon"></i>
+                    <input type="text" id="urlInput" placeholder="Enter Website URL (e.g., google.com, https://github.com)" autocomplete="off">
+                    <button class="analyze-btn" id="analyzeBtn" onclick="startUrlCheck()">
+                        <span id="btnText"><i class="fa-solid fa-circle-nodes"></i> Analyze</span>
+                        <div class="btn-spinner hidden" id="btnSpinner"></div>
+                    </button>
+                </div>
+                <div class="input-error" id="inputError">Please enter a valid domain or URL.</div>
+            </div>
+
+            <!-- Live Scanning Terminal Log -->
+            <div class="terminal-card glass-panel hidden" id="terminalCard">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="term-btn red"></span>
+                        <span class="term-btn yellow"></span>
+                        <span class="term-btn green"></span>
+                    </div>
+                    <span class="terminal-title">trustlens-secure-shell --diagnostics</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <!-- Logs dynamically appended by JS -->
+                </div>
+            </div>
+
+            <!-- Dashboard Results Container (Hidden on start) -->
+            <div class="dashboard-container hidden" id="dashboardContainer">
+                
+                <div class="dashboard-grid">
+                    
+                    <!-- Circular Score HUD -->
+                    <div class="dashboard-card score-card glass-panel">
+                        <h3>Overall Trust Score</h3>
+                        <div class="hud-score-container">
+                            <svg class="score-circle-svg" viewBox="0 0 200 200">
+                                <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
+                                <circle class="circle-progress" id="scoreCircleProgress" cx="100" cy="100" r="85"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <span class="score-number" id="scoreNum">0</span>
+                                <span class="score-total">/100</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge" id="trustBadge">Analyzing...</div>
+                        <p class="trust-score-meta">Calculated based on 6 core safety vectors.</p>
+                    </div>
+
+                    <!-- AI Recommendation Details -->
+                    <div class="dashboard-card rec-card glass-panel">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-brain"></i> AI Cybersecurity Analysis</h3>
+                            <span class="badge-risk" id="riskBadge">Low Risk</span>
+                        </div>
+                        <div class="rec-content">
+                            <p id="aiRecommendationText">Generating smart recommendations...</p>
+                        </div>
+                        <div class="rec-actions">
+                            <button class="pdf-btn" id="downloadPdfBtn">
+                                <i class="fa-solid fa-file-pdf"></i> Download PDF Security Report
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tabs Navigation for Diagnostics -->
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="ssl-tab"><i class="fa-solid fa-lock"></i> SSL Certificate</button>
+                        <button class="tab-btn" data-tab="whois-tab"><i class="fa-solid fa-id-card"></i> Domain WHOIS</button>
+                        <button class="tab-btn" data-tab="network-tab"><i class="fa-solid fa-network-wired"></i> Diagnostics</button>
+                        <button class="tab-btn" data-tab="intel-tab"><i class="fa-solid fa-database"></i> API Threat Intel</button>
+                    </div>
+
+                    <!-- SSL Tab Content -->
+                    <div class="tab-content active glass-panel" id="ssl-tab">
+                        <div class="tab-grid">
+                            <div class="metric-group">
+                                <span class="metric-label">SSL Validity</span>
+                                <span class="metric-val" id="sslValidVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Certificate Authority (Issuer)</span>
+                                <span class="metric-val" id="sslIssuerVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">HTTPS Encryption Status</span>
+                                <span class="metric-val" id="httpsStatusVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Expiration Date</span>
+                                <span class="metric-val" id="sslExpiryVal">-</span>
+                            </div>
+                            <div class="metric-group full-width">
+                                <span class="metric-label">Validity Window remaining</span>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" id="sslWindowBar"></div>
+                                </div>
+                                <span class="metric-val-sub" id="sslDaysVal">- days remaining</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- WHOIS Tab Content -->
+                    <div class="tab-content glass-panel" id="whois-tab">
+                        <div class="tab-grid">
+                            <div class="metric-group">
+                                <span class="metric-label">Registrar Server</span>
+                                <span class="metric-val" id="whoisRegistrarVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Domain Tenure Age</span>
+                                <span class="metric-val" id="whoisAgeVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Created Date</span>
+                                <span class="metric-val" id="whoisCreationVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Expiration Date</span>
+                                <span class="metric-val" id="whoisExpiryVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Registrant Organization</span>
+                                <span class="metric-val" id="whoisOrgVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Country Jurisdiction</span>
+                                <span class="metric-val" id="whoisCountryVal">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Network Diagnostics Tab Content -->
+                    <div class="tab-content glass-panel" id="network-tab">
+                        <div class="tab-grid">
+                            <div class="metric-group">
+                                <span class="metric-label">Resolved IP Address</span>
+                                <span class="metric-val" id="netIpVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Hosting ISP Provider</span>
+                                <span class="metric-val" id="netIspVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Host Reachability</span>
+                                <span class="metric-val" id="netReachableVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Server Response Time</span>
+                                <span class="metric-val" id="netLatencyVal">-</span>
+                            </div>
+                            <div class="metric-group full-width">
+                                <span class="metric-label">Active Ports Scan Diagnostic (80, 443, 21, 22, 8080)</span>
+                                <div class="ports-list-container" id="netPortsList">
+                                    <!-- Dynamic Port Badges -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Third Party Threat Intel Tab Content -->
+                    <div class="tab-content glass-panel" id="intel-tab">
+                        <div class="tab-grid">
+                            <div class="metric-group">
+                                <span class="metric-label">VirusTotal Engine Support</span>
+                                <span class="metric-val" id="vtStatusVal">Not Configured</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">VirusTotal Detections Ratio</span>
+                                <span class="metric-val" id="vtRatioVal">-</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Google Safe Browsing Reputation</span>
+                                <span class="metric-val" id="gsbStatusVal">Not Configured</span>
+                            </div>
+                            <div class="metric-group">
+                                <span class="metric-label">Diagnostic Mode</span>
+                                <span class="metric-val" id="apiModeVal">Standard Offline Core</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Features Grid Section -->
+        <section id="features" class="features-section">
+            <div class="section-title">
+                <h2>Security Vector Diagnostics</h2>
+                <p>Our platform runs concurrent tests to establish real-time trust metrics</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h3>SSL Certificate Check</h3>
+                    <p>Extracts cryptographic details from port 443, assessing signature validation, certificate longevity, and issuer authority trust.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <h3>Domain Tenure Audit</h3>
+                    <p>Scrapes registry age via whois protocols. Newly created domains under 90 days are flagged heavily for safety.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Network Diagnostics</h3>
+                    <p>Performs socket checks, measures server latency, resolves hosting ISP geolocation, and scans standard port accessibility.</p>
+                </div>
+                <div class="feature-card glass-panel">
+                    <div class="feature-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>AI Scoring Engine</h3>
+                    <p>Processes multidimensional metrics through our logic model to determine a final rating between 0 and 100.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section glass-panel">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2>About TrustLens Platform</h2>
+                    <p>
+                        TrustLens is an advanced cyber defense assessment framework designed to protect users against phishing campaigns, malicious script injection, fake retail entities, and online scams. 
+                    </p>
+                    <p>
+                        Developed as part of the IBM Cybersecurity Internship Program, this tool is created using clean Vanilla CSS3, Javascript, and a Python Flask backend. By conducting deep structural diagnostics, it equips security operations with immediate risk intelligence reports.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-label">Vanilla JS/CSS</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">&lt; 3s</span>
+                            <span class="stat-label">Scan Speed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">PDF</span>
+                            <span class="stat-label">Downloadable Reports</span>
+                        </div>
+                    </div>
+
+                    <!-- Developer Profile -->
+                    <div class="developer-profile">
+                        <h3>Lead Cybersecurity Engineer</h3>
+                        <div class="developer-card">
+                            <div class="dev-avatar">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div class="dev-info">
+                                <span class="dev-name">Khush Patel</span>
+                                <span class="dev-role">Core Platform Developer</span>
+                                <div class="dev-links">
+                                    <a href="mailto:khushpatelkhushpatel@gmail.com" class="dev-link">
+                                        <i class="fa-solid fa-envelope"></i> khushpatelkhushpatel@gmail.com
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/gjcompkhush103" target="_blank" class="dev-link">
+                                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-title">
+                <h2>Secure Assistance</h2>
+                <p>Reach out to the security development engineering team</p>
+            </div>
+            <div class="contact-container glass-panel">
+                <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully through secure channel.');">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Security Clearance Email</label>
+                            <input type="email" placeholder="john.doe@company.com" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Security Subject</label>
+                        <input type="text" placeholder="Integration query or API reporting feedback" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Secure Message Body</label>
+                        <textarea rows="5" placeholder="Details of your request..." required></textarea>
+                    </div>
+                    <button type="submit" class="send-message-btn"><i class="fa-solid fa-paper-plane"></i> Dispatch Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>🛡 Trust<span>Lens</span></h3>
+                <p>AI Powered Digital Trust Platform.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Resource Maps</h4>
+                <a href="#home">Home</a>
+                <a href="#scanner-anchor">Scanner</a>
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+            </div>
+            <div class="footer-meta">
+                <h4>IBM Internship Program</h4>
+                <p>Developed under the cybersecurity research unit.</p>
+                <div class="socials">
+                    <a href="https://github.com" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/gjcompkhush103" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:khushpatelkhushpatel@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TrustLens platform. All rights reserved. Secure assessment protocol active.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic source -->
+    <script src="script.js"></script>
+</body>
+</html>
